@@ -9,6 +9,7 @@ from gtfs_builder.time_engine import TimeEngine
 from gtfs_builder.trip_generator import TripGenerator
 from gtfs_builder.ui import ConsoleUI
 from gtfs_builder.validator import ProjectValidator
+from gtfs_builder.frequency_generator import FrequencyGenerator
 
 
 def main():
@@ -98,6 +99,12 @@ def main():
             routes
         )
 
+        frequency_generator = FrequencyGenerator()
+
+        frequencies = frequency_generator.generate(
+            trips
+        )
+
         # =====================================================
         # EXPORT
         # =====================================================
@@ -113,6 +120,7 @@ def main():
         exporter.export_calendar()
         exporter.export_feed_info()
         exporter.export_zip()
+        exporter.export_frequencies(frequencies)
 
         # =====================================================
         # FINISH

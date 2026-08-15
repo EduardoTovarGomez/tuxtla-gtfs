@@ -47,7 +47,7 @@ class TripGenerator:
 
                 trip = Trip(
 
-                    trip_id=f"TRIP_{trip_counter:05d}",
+                    trip_id=f"TRIP_{route.route_id:05}",
 
                     route_id=route.route_id,
 
@@ -55,9 +55,9 @@ class TripGenerator:
 
                     service_id=config.SERVICE_ID,
 
-                    departure_time=departure.strftime(
-                        "%H:%M:%S"
-                    )
+                    trip_headsign=route.headsign,
+
+                    direction_id=0 if route.route_id == 1 else 1
 
                 )
 

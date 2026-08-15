@@ -2,20 +2,17 @@
 Configuración global del proyecto
 UrbanTransit GTFS Builder MX
 """
-
 # ==========================
 # Rutas
 # ==========================
 INPUT_FOLDER = "data/kml"
 OUTPUT_FOLDER = "output"
-
 # ==========================
 # Agencia
 # ==========================
 AGENCY_ID = 1
 AGENCY_NAME = "Secretaría de Movilidad y Transporte"
-AGENCY_URL = "https://github.com/EduardoTovarGomez/urbantransit-gtfs-builder-mx"
-
+AGENCY_URL = "https://smyt.chiapas.gob.mx/"
 # ==========================
 # GTFS
 # ==========================
@@ -32,11 +29,10 @@ FEED_VERSION = "0.8.0"
 # Spatial Engine
 # ==========================================
 # Distancia máxima (metros) para asociar una parada
-MATCH_DISTANCE = 100
+MATCH_DISTANCE = 50
 
 # Lado de circulación donde normalmente se
 # encuentran las paradas.
-#
 # RIGHT -> países con circulación por la derecha
 # LEFT  -> países con circulación por la izquierda
 STOP_SIDE = "RIGHT"

@@ -121,12 +121,46 @@ class KMLParser:
 
                 points = coords.text.strip().split()
 
+                name = nombre.text.strip()
+
+                headsign = ""
+
+                if "-" in name:
+
+                    parts = name.split("-")
+
+                    if len(parts) >= 2:
+
+                        headsign = parts[-1].strip()
+
+                elif "→" in name:
+
+                    parts = name.split("→")
+
+                    if len(parts) >= 2:
+
+                        headsign = parts[-1].strip()
+
+                elif ">" in name:
+
+                    parts = name.split(">")
+
+                    if len(parts) >= 2:
+
+                        headsign = parts[-1].strip()
+
+                else:
+
+                    headsign = name
+                
                 route = Route(
                     route_id=len(self.routes) + 1,
-                    name=nombre.text.strip(),
+                    name=name,
                     description=description_text,
                     points=points
                 )
+
+                route.headsign = headsign
 
                 self.routes.append(route)
 

@@ -182,11 +182,10 @@ class GTFSExporter:
             [
 
                 trip.route_id,
-
                 trip.service_id,
-
                 trip.trip_id,
-
+                trip.trip_headsign,
+                trip.direction_id,
                 trip.shape_id
 
             ]
@@ -203,6 +202,8 @@ class GTFSExporter:
                 "route_id",
                 "service_id",
                 "trip_id",
+                "trip_headsign",
+                "direction_id",
                 "shape_id"
             ],
 
@@ -249,6 +250,50 @@ class GTFSExporter:
                 "stop_id",
                 "stop_sequence",
                 "shape_dist_traveled"
+            ],
+
+            rows
+
+        )
+
+    def export_frequencies(self, frequencies):
+
+        rows = [
+
+            [
+
+                frequency.trip_id,
+
+                frequency.start_time,
+
+                frequency.end_time,
+
+                frequency.headway_secs,
+
+                frequency.exact_times
+
+            ]
+
+            for frequency in frequencies
+
+        ]
+
+        self.write_csv(
+
+            "frequencies.txt",
+
+            [
+
+                "trip_id",
+
+                "start_time",
+
+                "end_time",
+
+                "headway_secs",
+
+                "exact_times"
+
             ],
 
             rows

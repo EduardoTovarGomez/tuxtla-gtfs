@@ -33,9 +33,8 @@ class ScheduleGenerator:
                 if route.route_id == trip.route_id
             )
 
-            # Hora de salida propia de este viaje
             trip_start = datetime.strptime(
-                trip.departure_time,
+                config.FIRST_TRIP,
                 "%H:%M:%S"
             )
 

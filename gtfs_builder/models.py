@@ -53,33 +53,20 @@ class Trip:
         route_id,
         shape_id,
         service_id,
-        departure_time
+        trip_headsign,
+        direction_id
     ):
 
         self.trip_id = trip_id
         self.route_id = route_id
         self.shape_id = shape_id
         self.service_id = service_id
-        self.departure_time = departure_time
+        self.trip_headsign = trip_headsign
+        self.direction_id = direction_id
 
     def __str__(self):
 
-        return (
-            f"{self.trip_id}"
-            f" ({self.departure_time})"
-        )
-
-    def to_dict(self):
-
-        return {
-
-            "trip_id": self.trip_id,
-            "route_id": self.route_id,
-            "shape_id": self.shape_id,
-            "service_id": self.service_id,
-            "departure_time": self.departure_time
-
-        }
+        return self.trip_id
 
 
 class StopTime:
@@ -123,6 +110,32 @@ class StopTime:
             )
         }
 
+class Frequency:
+
+    def __init__(
+        self,
+        trip_id,
+        start_time,
+        end_time,
+        headway_secs,
+        exact_times=1
+    ):
+
+        self.trip_id = trip_id
+        self.start_time = start_time
+        self.end_time = end_time
+        self.headway_secs = headway_secs
+        self.exact_times = exact_times
+
+    def to_dict(self):
+
+        return {
+            "trip_id": self.trip_id,
+            "start_time": self.start_time,
+            "end_time": self.end_time,
+            "headway_secs": self.headway_secs,
+            "exact_times": self.exact_times
+        }
 
 class MatchedStop:
 
